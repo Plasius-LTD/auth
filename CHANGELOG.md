@@ -6,6 +6,20 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [1.1.11] - 2026-12-13
+
 - Refresh npm dependency lockfile to current supported stable versions (weekly maintenance, 2026-12-13). Refresh published Plasius package baselines after upstream releases.
 
 - **Added**
@@ -449,7 +463,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 > Tip: Use Conventional Commits in PR titles/bodies to make changelog updates easier.
 
-[Unreleased]: https://github.com/Plasius-LTD/auth/compare/v1.1.10...HEAD
+[Unreleased]: https://github.com/Plasius-LTD/auth/compare/v1.1.11...HEAD
 [1.0.2]: https://github.com/Plasius-LTD/auth/compare/858d03c...fdf8d70
 [1.0.1]: https://github.com/Plasius-LTD/auth/compare/v1.0.0...858d03c
 [1.0.0]: https://github.com/Plasius-LTD/auth/releases/tag/v1.0.0
@@ -477,3 +491,4 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 [1.1.8]: https://github.com/Plasius-LTD/auth/releases/tag/v1.1.8
 [1.1.9]: https://github.com/Plasius-LTD/auth/releases/tag/v1.1.9
 [1.1.10]: https://github.com/Plasius-LTD/auth/releases/tag/v1.1.10
+[1.1.11]: https://github.com/Plasius-LTD/auth/releases/tag/v1.1.11
