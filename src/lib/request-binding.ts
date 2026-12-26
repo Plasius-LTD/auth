@@ -25,12 +25,12 @@ export async function derivePrincipalBindings(raw:unknown,purpose:string,options
     if(account.byteLength>8192||session.byteLength>8192)return invalid();
   }catch{return invalid();}
   return await new Promise<PrincipalBindings>((resolve,reject)=>{
-    let finished=false;
-    const finish=(value?:PrincipalBindings)=>{if(finished)return;finished=true;clearTimeout(timer);signal?.removeEventListener('abort',abort);if(value)resolve(value);else reject(new PrincipalBindingUnavailableError());};
+    let finished=false;const deadline=performance.now()+timeoutMs;
+    const finish=(value?:PrincipalBindings)=>{if(finished)return;finished=true;clearTimeout(timer);signal?.removeEventListener('abort',abort);if(value&&!signal?.aborted&&performance.now()<deadline)resolve(value);else reject(new PrincipalBindingUnavailableError());};
     const abort=()=>finish(),timer=setTimeout(abort,timeoutMs);
     signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted){abort();return;}
     Promise.resolve().then(async()=>{
-      if(finished)return;
+      if(finished)return;if(performance.now()>=deadline){abort();return;}
       const native=globalThis.crypto?.subtle;if(!native)throw new PrincipalBindingUnavailableError();
       const results=await Promise.all([native.digest('SHA-256',account),native.digest('SHA-256',session)]);
       const hex=(bytes:ArrayBuffer)=>{if(!(bytes instanceof ArrayBuffer)||bytes.byteLength!==32)throw new PrincipalBindingUnavailableError();return Array.from(new Uint8Array(bytes),byte=>byte.toString(16).padStart(2,'0')).join('');};

@@ -23,3 +23,8 @@ unit/compatibility/privacy tests, changed runtime LCOV>=80%, unchanged gates,
 lint/types/build/pack/full audits, source/main CI and approved exact-main production
 OIDC release plus registry/provenance/consumers precede adoption. No new service
 or local usable publish. Consumer rollout/capability control stays host-owned.
+
+The relative hash deadline is checked against the monotonic platform clock before
+native work starts and before results are delivered. Timer/abort callbacks also
+stop delivery; delayed timer scheduling cannot extend the original duration.
+The optional nowMs value remains the separate UTC principal-validation clock.

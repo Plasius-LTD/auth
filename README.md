@@ -548,3 +548,8 @@ See [design](docs/design/principal-request-bindings.md),
 [validation](docs/tdrs/tdr-0006-principal-bindings.md). Source/main CI and owning
 main/cd.yml/production OIDC plus registry/provenance/consumer qualification precede
 host adoption. No local usable publication or new stage.
+
+The relative hash deadline is checked against the monotonic platform clock before
+native work starts and before results are delivered. Timer/abort callbacks also
+stop delivery; delayed timer scheduling cannot extend the original duration.
+The optional nowMs value remains the separate UTC principal-validation clock.

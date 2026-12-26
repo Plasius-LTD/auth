@@ -14,3 +14,16 @@ module requests or security-disabling launch flags. Not Safari/mobile/audio proo
 No tests/gates/thresholds are removed. All changed runtime appears in combined
 LCOV>=80%; lint/types/build/privacy/pack/audits and owning source/main CI/CD plus
 exact registry/signatures/provenance and installed consumers gate consumption.
+
+Two additional pre-release regressions fail the timer-only implementation: queued
+work after the original monotonic deadline must not invoke crypto, and a native
+completion at the cutoff must be unavailable even before its timer callback runs.
+Control only the operation clock for these cases; retain normal native parity,
+timer/abort tests and the separate UTC principal-validation fixture clock.
+
+Always install into a fresh isolated consumer directory and compare installed
+ESM/CJS/declaration bytes with the qualified build before exercising consumers.
+Reusing a local file-tarball path/version can leave an old npm install intact.
+Retained qualification additionally compares all installed files with the actual
+archive. Reject a stale install rather than recording its successful tests as
+qualification of new code; preserve the mismatch and rerun a clean installation.
