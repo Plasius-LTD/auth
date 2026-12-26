@@ -5,3 +5,5 @@
 - [ADR-0003: Actor-Subject Delegated Principals](./adr-0003-actor-subject-delegated-principals.md)
 - [ADR-0004: Phased Account Principal Compatibility](./adr-0004-phased-account-principal-compatibility.md)
 - [ADR-0005: Hosted OIDC Package Publication](./adr-0005-hosted-oidc-package-publication.md)
+
+- [ADR-0006: Principal request preconditions](adr-0006-principal-request-preconditions.md)

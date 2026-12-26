@@ -87,11 +87,22 @@ function applyRefreshCooldown(options: {
 }
 
 export function createAuthorizedFetch() {
-  const getCsrfToken = (): string | undefined =>
-    document.cookie
-      .split("; ")
-      .find((row) => row.startsWith("csrf-token="))
-      ?.split("=")[1];
+  const getCsrfToken = (): string | undefined => {
+    const cookies = document.cookie;
+    if (cookies.length > 32768) return undefined;
+    let selected: string | undefined;
+    for (const part of cookies.split(";")) {
+      const row = part.trimStart();
+      if (!row.startsWith("csrf-token=")) continue;
+      if (selected !== undefined) return undefined;
+      selected = row.slice("csrf-token=".length);
+    }
+    if (selected === undefined) return undefined;
+    try {
+      const token = decodeURIComponent(selected);
+      return /^[\x21-\x7e]{1,2048}$/u.test(token) ? token : undefined;
+    } catch { return undefined; }
+  };
 
   const fetchWithAuth = async (
     input: RequestInfo,
@@ -127,7 +138,8 @@ export function createAuthorizedFetch() {
     input: RequestInfo,
     init: RequestInit = {}
   ): Promise<Response> => {
-    let response = await fetchWithAuth(input, init);
+    const capturedInit = { ...init, headers: new Headers(init.headers ?? (typeof Request !== "undefined" && input instanceof Request ? input.headers : undefined)) };
+    let response = await fetchWithAuth(input, capturedInit);
 
     if (response.status !== 401) {
       return response;
@@ -168,7 +180,7 @@ export function createAuthorizedFetch() {
         await new Promise((resolve) => setTimeout(resolve, retryAfter));
       }
 
-      response = await fetchWithAuth(input, init);
+      response = await fetchWithAuth(input, capturedInit);
       if (response.status !== 401) {
         refreshCooldownUntil = 0;
         resetOutageBackoffState();

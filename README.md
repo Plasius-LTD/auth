@@ -465,10 +465,86 @@ Package publishing is performed through GitHub CD workflows only. Do not publish
 ## Release integrity
 
 CI keeps the administrative contributor registry outside Git and npm package
-artifacts using exact, case-normalised path checks. CI runs on approved
-self-hosted runners for same-repository pull requests and `main`; fork PR code
-is denied. Publication uses the GitHub-hosted `production` job with Node 24 and
+artifacts using exact, case-normalised path checks. The existing checked workflow uses hosted runners for same-repository PRs
+and approved self-hosted runners for `main`; fork PR code is denied. Publication uses the GitHub-hosted `production` job with Node 24 and
 npm 11.5.1 or newer. It is token-free and proceeds only while the prepared SHA
 is the exact `main` head after successful push-triggered CI. Do not dispatch CD
 until the npm trusted-publisher binding is verified.
 <!-- END PLASIUS RELEASE INTEGRITY -->
+
+
+## Principal-bound request preconditions
+
+Optional `@plasius/auth/request-binding` is a self-contained, React/DOM/network-free
+entry. It exports `derivePrincipalBindings`, `matchesPrincipalRequestBinding`,
+`PRINCIPAL_BINDING_HEADER`, types and fixed input/unavailable errors. Root context,
+hooks and phased-principal compatibility remain stable. No new runtime dependency.
+
+```ts
+import {derivePrincipalBindings, PRINCIPAL_BINDING_HEADER}
+  from '@plasius/auth/request-binding';
+const binding = await derivePrincipalBindings(serverPrincipal, 'workshop-save',
+  {timeoutMs:1000, signal});
+// Reuse binding.account as an opaque local-recovery partition across logins.
+// Capture binding.session for this request's entire lifetime, including retries.
+await authorizedFetch('/api/workshop/me/save', {signal,
+  headers: {[PRINCIPAL_BINDING_HEADER]:binding.session}});
+```
+
+The backend must first authenticate, then derive the same purpose-specific
+binding from its current authoritative principal and compare it before reads or
+effects. A mismatch must fail closed. This header is a public precondition, **not
+a credential, authorization proof, requested owner or capability**. Never choose
+a record owner from it. Guessed bindings confer no permissions. Require accepted
+server-principal provenance before using browser auth state; compatibility-only
+legacy synthesis is not server authority.
+
+Account scope includes purpose, actor/subject IDs and types, principal type and
+delegation ID/version. It is stable across new logins of the same identity. The
+session binding additionally includes canonical authenticatedAt, so re-login or
+account switch invalidates old requests. Display/age/profile data is not hashed
+or returned. Scopes are deeply immutable pairs of bounded68-character ASCII
+strings, computed using native WebCrypto SHA-256 in Node and browsers. They are
+pseudonymous private metadata: never put them in anonymous telemetry or URLs.
+There is no secret, signature, custom cryptographic primitive, I/O or global
+identity cache. Authentication, consent, capability/expiry checks and authoritative
+principal storage remain host responsibilities.
+
+Purpose is1–64 lower-case ASCII letters/digits/dots/hyphens, starting with a
+letter. The existing principal parser validates and captures identity before
+asynchronous computation. Explicit timeoutMs is an integer1–5000; optional nowMs
+is a nonnegative safe-integer date epoch for fixtures. Native work is limited to
+two SHA-256 operations on at most8192 bytes each. Invalid data yields fixed
+`PrincipalBindingInputError`; unavailable/failed native crypto, timeout or abort
+yields fixed `PrincipalBindingUnavailableError`. Caller delivery ends promptly;
+native crypto cannot be cancelled internally and late completion is ignored. No
+fallback hash, hidden retry, remote endpoint or raw identity/error reflection.
+
+Hosts bind an instance to its auth generation, abort/dispose on logout/account
+switch, and hide old state immediately. Keep recovery under the account scope;
+use session binding for requests, never as the persistent save key. A server
+precondition remains necessary even when the browser cancels stale work: current
+cookies may have changed while a transport was refreshing.
+
+The existing authorized fetch now captures caller header state once per request,
+including Request-owned headers and standard init-header override semantics.
+Refresh retries retain that captured precondition; only the valid current CSRF
+cookie is re-read. Cookie decoding preserves padding/embedded equals and percent
+encoding. A single valid printable ASCII token (1–2048 characters) overrides a
+caller CSRF header as before; absent, malformed, duplicate or overbudget cookies
+provide no implicit token. Cookie scanning is capped at32768 characters. Explicit
+caller headers remain intact, and existing one-refresh/cooldown behavior is
+unchanged. Logout keeps its existing final navigation while reading/logging no
+private failure response or exception.
+
+Tests precede implementation, including captured preconditions across an actual
+root fetch refresh after account-cookie change. Independent actual packed ESM/CJS
+and strict-type consumers preserve legacy root exports. A separate disposable
+loopback-only Chromium fixture loads just the optional module under restrictive
+CSP and verifies real secure-context native SHA-256 parity. It is not an
+application host, public Mac listener or live mobile/audio qualification.
+See [design](docs/design/principal-request-bindings.md),
+[ADR0006](docs/adrs/adr-0006-principal-request-preconditions.md) and
+[validation](docs/tdrs/tdr-0006-principal-bindings.md). Source/main CI and owning
+main/cd.yml/production OIDC plus registry/provenance/consumer qualification precede
+host adoption. No local usable publication or new stage.

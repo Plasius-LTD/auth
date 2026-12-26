@@ -22,7 +22,12 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./request-binding": {
+      "types": "./dist/request-binding.d.ts",
+      "import": "./dist/request-binding.js",
+      "require": "./dist/request-binding.cjs"
+    }
   },
   "scripts": {
     "build": "tsup",
