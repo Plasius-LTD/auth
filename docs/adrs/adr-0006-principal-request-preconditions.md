@@ -1,6 +1,6 @@
 # ADR-0006: Principal-bound request preconditions
 
-Status: implemented locally; publication/host adoption pending.
+Status: released and independently qualified in1.2.0; host adoption remains separate.
 
 Keep reusable request-integrity behavior in an optional headless auth entry.
 Native SHA-256 over normalized whitelisted identity fields yields nonsecret
@@ -24,3 +24,5 @@ The relative hash deadline is checked against the monotonic platform clock befor
 native work starts and before results are delivered. Timer/abort callbacks also
 stop delivery; delayed timer scheduling cannot extend the original duration.
 The optional nowMs value remains the separate UTC principal-validation clock.
+
+Release outcome: see the [qualified design record](../design/principal-request-bindings.md) and its source/CD/archive/registry/consumer evidence. No host rollout is implied.

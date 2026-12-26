@@ -1,0 +1,22 @@
+{
+  "package": "@plasius/auth",
+  "version": "1.2.0",
+  "source": "24e63d8b6c62c7ee3471c39d4a1ba7dcfd3c1716",
+  "mainCi": 51915449105,
+  "productionCd": 51915571237,
+  "productionDeployments": [
+    8858073637
+  ],
+  "archiveSha256": "de8336c771408bd51ffb4c3070731512ab4b340e97942e0176555935517050a8",
+  "packedFiles": 19,
+  "registryBytesMatchPipeline": true,
+  "tagSourceMatches": true,
+  "registrySignatures": 10,
+  "verifiedAttestations": 7,
+  "installedCasesPerArchiveAndRegistry": 12,
+  "strictEsmCjsNodeNext": "passed;skipLibCheck:false",
+  "archiveAndRegistryAuditVulnerabilities": 0,
+  "nativeChromiumAndWebKit": "passed;restrictive CSP;zero external requests",
+  "optionalEntryBytes": 10328,
+  "physicalPhoneOrHostedGameQualified": false
+}

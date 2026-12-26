@@ -27,3 +27,7 @@ Reusing a local file-tarball path/version can leave an old npm install intact.
 Retained qualification additionally compares all installed files with the actual
 archive. Reject a stale install rather than recording its successful tests as
 qualification of new code; preserve the mismatch and rerun a clean installation.
+
+The1.2.0 archive/registry/signature/provenance and independent ESM/CJS/types/native
+browser checks now pass; see the [release record](../design/principal-request-bindings.md).
+Physical phone, host adoption and product rollout remain host qualifications.
