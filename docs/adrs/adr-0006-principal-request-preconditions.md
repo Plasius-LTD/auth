@@ -19,3 +19,8 @@ changed runtime LCOV>=80%, unchanged gates, source/main CI and approved exact-ma
 production OIDC publication/registry verification before use. Consumer flag and
 authorization controls are separate. Legacy unrelated rollout tasks are not
 closed by this library change.
+
+The relative hash deadline is checked against the monotonic platform clock before
+native work starts and before results are delivered. Timer/abort callbacks also
+stop delivery; delayed timer scheduling cannot extend the original duration.
+The optional nowMs value remains the separate UTC principal-validation clock.

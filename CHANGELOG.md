@@ -14,6 +14,9 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ### Fixed
 
+- Fence native principal hashing before dispatch and final delivery against one
+  monotonic deadline, including when timeout callbacks are delayed.
+
 - Preserve Request-owned and captured caller headers across authentication refresh;
   retain exact decoded CSRF cookie padding/equals while rejecting malformed/ambiguous values.
 - Keep raw logout failure bodies and exception details out of browser logs.
