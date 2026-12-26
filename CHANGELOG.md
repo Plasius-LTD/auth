@@ -6,17 +6,17 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
-- **Added**
-  - (placeholder)
+### Added
 
-- **Changed**
-  - (placeholder)
+- Optional headless principal account/session request preconditions using native
+  SHA-256, explicit purpose/deadline, cancellation and fixed private-data-free errors.
+- Independent packed ESM/CJS/types and secure-context Chromium consumer fixtures.
 
-- **Fixed**
-  - (placeholder)
+### Fixed
 
-- **Security**
-  - (placeholder)
+- Preserve Request-owned and captured caller headers across authentication refresh;
+  retain exact decoded CSRF cookie padding/equals while rejecting malformed/ambiguous values.
+- Keep raw logout failure bodies and exception details out of browser logs.
 
 ## [1.1.11] - 2026-12-13
 

@@ -1,0 +1,1 @@
+{"name":"independent-bound-request-consumer","private":true,"type":"module","dependencies":{"@plasius/auth":"file:./adapter.tgz","react":"19.3.1"},"devDependencies":{"@types/node":"25.9.5","@types/react":"19.3.0","playwright-core":"1.66.1"}}
