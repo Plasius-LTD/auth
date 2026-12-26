@@ -473,7 +473,7 @@ until the npm trusted-publisher binding is verified.
 <!-- END PLASIUS RELEASE INTEGRITY -->
 
 
-## Principal-bound request preconditions
+## Principal-bound request preconditions (since1.2.0)
 
 Optional `@plasius/auth/request-binding` is a self-contained, React/DOM/network-free
 entry. It exports `derivePrincipalBindings`, `matchesPrincipalRequestBinding`,
@@ -553,3 +553,8 @@ The relative hash deadline is checked against the monotonic platform clock befor
 native work starts and before results are delivered. Timer/abort callbacks also
 stop delivery; delayed timer scheduling cannot extend the original duration.
 The optional nowMs value remains the separate UTC principal-validation clock.
+
+Verified1.2.0 source, production CD, sealed/registry byte identity, provenance and
+independent installed ESM/CJS/types/browser results are recorded in
+[release evidence](docs/design/principal-request-bindings.md#verified120-release-26-december-2026).
+No physical mobile audio or complete hosted-game qualification is implied.

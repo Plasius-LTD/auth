@@ -6,6 +6,8 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+- Document the verified1.2.0 public release, signed source provenance, exact archive/registry bytes and independent ESM/CJS/type/native-browser qualification.
+
 - **Added**
   - (placeholder)
 

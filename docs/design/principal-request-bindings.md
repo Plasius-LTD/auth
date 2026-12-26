@@ -28,3 +28,21 @@ The relative hash deadline is checked against the monotonic platform clock befor
 native work starts and before results are delivered. Timer/abort callbacks also
 stop delivery; delayed timer scheduling cannot extend the original duration.
 The optional nowMs value remains the separate UTC principal-validation clock.
+
+
+## Verified1.2.0 release (26 December 2026)
+
+Version1.2.0 is published from `24e63d8b6c62c7ee3471c39d4a1ba7dcfd3c1716` through the normal
+[main CI](https://github.com/Plasius-LTD/auth/actions/runs/51915449105) and
+[production CD](https://github.com/Plasius-LTD/auth/actions/runs/51915571237).
+The 19-file sealed archive equals the anonymous registry bytes
+(SHA256 `de8336c771408bd51ffb4c3070731512ab4b340e97942e0176555935517050a8`). The tag dereferences that source.
+10 registry signatures and7 attestations verify; signed provenance
+binds the archive, source, main ref and owning cd.yml. Independent fresh archive
+and registry installations pass12 ESM/CJS cases each, strict NodeNext ESM/CJS
+types with skipLibCheck:false and full audit0. Native Chromium and WebKit load
+the 10328-byte optional ESM under restrictive CSP with zero external requests.
+
+This qualifies the public SDK entry, not host adoption, physical phone audio or
+a complete hosted game. The host retains admission, authentication, accessibility
+and its applicable rollout controls. See [sanitized evidence](../release-evidence/auth-1.2.0.json).
